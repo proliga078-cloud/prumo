@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa do Forno · Pastelaria e café em Coimbra</title>
+<meta name="description" content="Pastelaria e café em Coimbra e arredores. Pão quente, almoços e bolos para encomendar. Pede orçamento por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#fdf8ee;
+  --papel:#ffffff;
+  --texto:#3a2a14;
+  --suave:#6e5a3c;
+  --destaque:#a8541b;
+  --destaque-escuro:#7f3e12;
+  --linha:#eadfc6;
+  --titulo:'Lora',Georgia,serif;
+  --sombra:0 1px 2px rgba(0,0,0,.04),0 24px 48px -28px rgba(0,0,0,.32);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* cabeçalho */
+header{position:fixed;inset:0 0 auto 0;z-index:40;color:#fff;border-bottom:1px solid transparent;transition:background .4s,color .4s,border-color .4s,backdrop-filter .4s}
+header.sol{background:color-mix(in srgb,var(--fundo) 80%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--texto);border-bottom-color:var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.marca{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:700;font-size:1.2rem;text-decoration:none;letter-spacing:-.01em;min-width:0}
+.marca b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marca i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--destaque);color:#fff;font-style:normal;font-size:1.05rem}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a.lig{text-decoration:none;font-size:.94rem;font-weight:500;opacity:.82;transition:opacity .2s}
+.menu a.lig:hover{opacity:1}
+.tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap;padding:9px 18px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.12);transition:transform .25s var(--ease),background .3s,border-color .3s}
+header.sol .tel{border-color:var(--linha);background:var(--papel)}
+.tel:hover{transform:translateY(-1px)}
+.tel span{opacity:.7;font-weight:400}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;border:1.5px solid var(--destaque);min-height:52px;cursor:pointer;font-family:inherit;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn.cheio{background:var(--destaque);color:#fff;box-shadow:0 14px 30px -14px var(--destaque)}
+.btn.cheio:hover{background:var(--destaque-escuro);border-color:var(--destaque-escuro);transform:translateY(-3px);box-shadow:0 22px 38px -16px var(--destaque-escuro)}
+.btn.vazio{color:var(--destaque-escuro);background:transparent}
+.btn.vazio:hover{background:var(--papel);transform:translateY(-3px)}
+.btn.vidro{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.vidro:hover{background:rgba(255,255,255,.26);transform:translateY(-3px)}
+
+/* topo */
+.topo{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--texto)}
+.topo-fundo{position:absolute;inset:-8% 0;will-change:transform}
+.topo-fundo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:zoom 24s ease-out forwards;transform-origin:60% 40%}
+.topo-fundo.espelho img{transform:scaleX(-1);transform-origin:50% 50%;object-position:40% 40%;animation:zoomE 24s ease-out forwards}
+.topo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,color-mix(in srgb,var(--texto) 92%,transparent) 0%,color-mix(in srgb,var(--texto) 66%,transparent) 42%,color-mix(in srgb,var(--texto) 12%,transparent) 85%),
+  linear-gradient(0deg,color-mix(in srgb,var(--texto) 78%,transparent),transparent 45%)}
+.topo-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end;padding-top:150px;padding-bottom:84px}
+.local{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;font-weight:500;color:rgba(255,255,255,.78);margin-bottom:22px}
+.local::before{content:"";width:32px;height:2px;background:var(--destaque);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+h1{font-family:var(--titulo);font-weight:700;font-size:clamp(2.4rem,5.2vw,4.5rem);line-height:1.02;letter-spacing:-.035em;margin-bottom:24px;text-wrap:balance}
+.topo p.sub{font-size:clamp(1.05rem,1.5vw,1.3rem);color:rgba(255,255,255,.84);max-width:34ch;margin-bottom:34px}
+.botoes{display:flex;flex-wrap:wrap;gap:14px}
+.vidrot{background:rgba(255,255,255,.13);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.vidrot h2{font-family:var(--titulo);font-size:1.25rem;margin-bottom:18px}
+.vidrot ul{list-style:none;padding:0;display:grid}
+.vidrot li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.2);font-weight:500;color:rgba(255,255,255,.94)}
+.vidrot li:first-child{border-top:0;padding-top:0}
+.vidrot li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);transform:translateY(-1px)}
+.rolar{position:absolute;left:50%;bottom:22px;z-index:2;width:22px;height:36px;margin-left:-11px;border:2px solid rgba(255,255,255,.55);border-radius:14px}
+.rolar::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:#fff;animation:rola 1.8s infinite}
+
+/* afirmação */
+.declara{padding:150px 0 130px;background:var(--fundo)}
+.declara p{font-family:var(--titulo);font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.16;letter-spacing:-.025em;max-width:26ch}
+.declara .w{opacity:.16;transition:opacity .35s}
+.declara .w.on{opacity:1}
+.js .declara .w{opacity:.16}
+.sem-js .declara .w{opacity:1}
+
+/* secções */
+section{padding:120px 0}
+.topo-sec{max-width:62ch;margin-bottom:56px}
+section h2.t{font-family:var(--titulo);font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance}
+section p.l{color:var(--suave);font-size:1.1rem}
+.servicos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.servico{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:38px;border-radius:32px;overflow:hidden;background:var(--papel);border:1px solid var(--linha);transition:transform .5s var(--ease),box-shadow .5s}
+.servico:hover{transform:translateY(-8px);box-shadow:var(--sombra)}
+.servico:nth-child(1){background:linear-gradient(150deg,var(--destaque),var(--destaque-escuro));color:#fff;border-color:transparent}
+.servico:nth-child(1) p{color:rgba(255,255,255,.82)}
+.servico:nth-child(3){background:var(--texto);color:#fff;border-color:transparent}
+.servico:nth-child(3) p{color:rgba(255,255,255,.72)}
+.servico:nth-child(4){background:color-mix(in srgb,var(--destaque) 9%,var(--papel))}
+.servico::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);opacity:0;transition:opacity .5s}
+.servico:hover::after{opacity:1}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:color-mix(in srgb,var(--destaque) 14%,transparent);color:var(--destaque);margin-bottom:56px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.servico:nth-child(1) .ic,.servico:nth-child(3) .ic{background:rgba(255,255,255,.16);color:#fff}
+.ic svg{width:28px;height:28px}
+.servico:hover .ic{transform:rotate(-10deg) scale(1.1)}
+.servico h3{font-family:var(--titulo);font-size:1.7rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
+.servico p{color:var(--suave);font-size:1rem;max-width:36ch}
+
+/* fotos */
+.fotos{background:var(--papel);padding:120px 0 110px;overflow:hidden}
+.faixa-fotos{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(28px,calc((100vw - 1180px)/2 + 28px)) 26px;scroll-padding:0 max(28px,calc((100vw - 1180px)/2 + 28px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.faixa-fotos::-webkit-scrollbar{display:none}
+.foto{flex:none;scroll-snap-align:start;margin:0;width:min(78vw,540px);aspect-ratio:5/4;border-radius:32px;overflow:hidden;background:var(--linha);box-shadow:var(--sombra)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.foto:hover img{transform:scale(1.07)}
+.setas{display:flex;gap:12px;margin-top:8px}
+.setas button{width:50px;height:50px;border-radius:50%;border:1px solid var(--linha);background:var(--fundo);color:var(--texto);font-size:1.2rem;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.setas button:hover{background:var(--destaque);color:#fff;transform:scale(1.06)}
+
+/* citação */
+.citacao{position:relative;padding:170px 0;color:#fff;overflow:hidden;background:var(--texto)}
+.citacao-fundo{position:absolute;inset:-12% 0;will-change:transform}
+.citacao-fundo img{width:100%;height:100%;object-fit:cover}
+.citacao::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--texto) 78%,transparent)}
+.citacao .wrap{position:relative;z-index:2}
+.frase{font-family:var(--titulo);font-size:clamp(2rem,5vw,4rem);line-height:1.12;letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
+
+/* zona */
+#zona{background:color-mix(in srgb,var(--destaque) 7%,var(--fundo))}
+.zona{display:flex;flex-wrap:wrap;gap:14px}
+.zona span{display:flex;gap:12px;align-items:center;padding:18px 26px;border:1px solid var(--linha);border-radius:999px;background:var(--papel);font-weight:500;font-size:1.05rem;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.zona span:hover{transform:translateY(-5px);box-shadow:var(--sombra);border-color:color-mix(in srgb,var(--destaque) 45%,var(--linha))}
+.zona span svg{flex:none;width:22px;height:22px;color:var(--destaque)}
+
+/* pedido */
+#orcamento{position:relative;overflow:hidden;background:var(--texto);color:#fff}
+#orcamento::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-240px;top:-240px;background:radial-gradient(circle,color-mix(in srgb,var(--destaque) 55%,transparent),transparent 68%);opacity:.7;pointer-events:none}
+#orcamento .wrap{position:relative}
+#orcamento p.l{color:rgba(255,255,255,.72)}
+.pedido{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+form{display:grid;gap:16px;background:var(--papel);color:var(--texto);border-radius:32px;padding:38px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+label{font-weight:600;font-size:.94rem;display:grid;gap:8px}
+input,textarea{font:inherit;padding:15px 17px;border:1px solid var(--linha);border-radius:16px;background:var(--fundo);color:var(--texto);width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--destaque);background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--destaque) 18%,transparent)}
+textarea{min-height:124px;resize:vertical}
+.nota{font-size:.88rem;color:var(--suave)}
+form .btn{width:100%}
+
+/* rodapé */
+footer{background:var(--texto);color:rgba(255,255,255,.62);padding:70px 0 110px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.1);overflow:hidden}
+footer strong{color:#fff;font-family:var(--titulo);font-size:1.15rem}
+.rod-marca{font-family:var(--titulo);font-weight:700;font-size:clamp(3.4rem,13vw,10rem);line-height:.95;letter-spacing:-.05em;color:rgba(255,255,255,.07);margin-bottom:28px;white-space:nowrap}
+.barra{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px 12px;background:color-mix(in srgb,var(--fundo) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--linha);z-index:30}
+.barra .btn{flex:1;padding:13px}
+
+/* movimento */
+.ent{opacity:0;transform:translateY(30px);animation:sobe 1s var(--ease) forwards;animation-delay:calc(var(--d,0)*1ms)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+.rv.vis{opacity:1;transform:none}
+@keyframes sobe{to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes zoomE{from{transform:scaleX(-1) scale(1.14)}to{transform:scaleX(-1) scale(1)}}
+@keyframes rola{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ent,.rv{opacity:1;transform:none}
+  .declara .w{opacity:1!important}
+}
+@media(max-width:900px){
+  .topo-in{grid-template-columns:1fr;gap:34px;padding-top:120px;padding-bottom:70px}
+  .pedido{grid-template-columns:1fr;gap:34px}
+  .servicos{grid-template-columns:1fr}
+  .servico{min-height:240px}
+  .ic{margin-bottom:34px}
+  section,.fotos{padding:84px 0}
+  .declara{padding:96px 0 84px}
+  .citacao{padding:110px 0}
+  .menu a.lig{display:none}
+  .rolar{display:none}
+}
+@media(max-width:640px){
+  .menu .tel{display:none}
+  .barra{display:flex}
+  body{font-size:16px}
+  header .wrap{height:64px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .btn{width:100%}
+  .botoes{flex-direction:column}
+  form{padding:26px;border-radius:26px}
+  .vidrot{padding:26px}
+  .faixa-fotos{padding-left:20px;padding-right:20px}
+  .servico{padding:30px;border-radius:26px}
+}
+</style>
+</head>
+<body class="sem-js">
+<header id="cab">
+  <div class="wrap">
+    <a class="marca" href="#"><i>C</i><b>Casa do Forno</b></a>
+    <nav class="menu">
+      <a class="lig" href="#servicos">O que servimos</a>
+      <a class="lig" href="#trabalhos">Da nossa cozinha</a>
+      <a class="lig" href="#zona">Como chegar</a>
+      <a class="tel" href="tel:+351915000444"><span>Liga</span>915 000 444</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="topo">
+  <div class="topo-fundo " id="fundo"><img src="fotos/hero.jpg" alt=""></div>
+  <div class="wrap topo-in">
+    <div>
+      <div class="local ent" style="--d:80">Pastelaria e café em Coimbra</div>
+      <h1 class="ent" style="--d:170">Pão quente de manhã. Bolos até ao fim da tarde.</h1>
+      <p class="sub ent" style="--d:280">Pequenos-almoços, prato do dia ao almoço e pastelaria para encomendar para festas.</p>
+      <div class="botoes ent" style="--d:390">
+        <a class="btn cheio" href="https://wa.me/351915000444?text=Ol%C3%A1%2C%20Casa%20do%20Forno.%20Queria%20reservar%20uma%20mesa.">Reservar mesa no WhatsApp</a>
+        <a class="btn vidro" href="tel:+351915000444">Ligar agora</a>
+      </div>
+    </div>
+    <aside class="vidrot ent" style="--d:480">
+      <h2>Horário</h2>
+      <ul>
+        <li>Segunda a sexta: 7h30 às 19h</li>
+        <li>Sábado: 8h às 19h</li>
+        <li>Domingo: fechado</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="rolar" aria-hidden="true"></div>
+</div>
+
+<div class="declara">
+  <div class="wrap">
+    <p id="declara">Tudo feito no próprio dia, na nossa cozinha.</p>
+  </div>
+</div>
+
+<section id="servicos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="topo-sec rv">
+      <h2 class="t">O que servimos</h2>
+    </div>
+    <div class="servicos" data-esc>
+      <div class="servico"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M7 3v2M11 3v2M15 3v2"/></svg></span><h3>Pequenos-almoços</h3><p>Pão do forno, torradas, ovos mexidos e café de máquina como deve ser.</p></div>
+      <div class="servico"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/></svg></span><h3>Prato do dia</h3><p>Sopa, prato e sobremesa ao almoço. O prato muda todos os dias e está à entrada.</p></div>
+      <div class="servico"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0"/><path d="M12 12V8M12 8c-1-1-1-2 0-3 1 1 1 2 0 3z"/></svg></span><h3>Pastelaria</h3><p>Bolos de aniversário, tartes e salgados para festas. Encomendas com 48 horas de antecedência.</p></div>
+      <div class="servico"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><h3>Para levar</h3><p>Pão, bolos e almoço embalado para levares para casa ou para o trabalho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trabalhos" class="fotos">
+  <div class="wrap">
+    <div class="topo-sec rv">
+      <h2 class="t">Da nossa cozinha</h2>
+      <p class="l">Pão, bolos e o que sai do forno durante o dia.</p>
+    </div>
+  </div>
+  <div class="faixa-fotos" id="faixa">
+      <figure class="foto"><img src="fotos/g1.jpg" alt="" loading="lazy"></figure>
+      <figure class="foto"><img src="fotos/g2.jpg" alt="" loading="lazy"></figure>
+      <figure class="foto"><img src="fotos/g3.jpg" alt="" loading="lazy"></figure>
+      <figure class="foto"><img src="fotos/g4.jpg" alt="" loading="lazy"></figure>
+  </div>
+  <div class="wrap">
+    <div class="setas"><button type="button" id="ant" aria-label="Anterior">←</button><button type="button" id="seg" aria-label="Seguinte">→</button></div>
+  </div>
+</section>
+
+<div class="citacao">
+  <div class="citacao-fundo" id="fundo2"><img src="fotos/g2.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <p class="frase rv">Se o pão acabar, dizemos-te quando sai a próxima fornada.</p>
+  </div>
+</div>
+
+<section id="zona">
+  <div class="wrap">
+    <div class="topo-sec rv">
+      <h2 class="t">Como chegar</h2>
+      <p class="l">No centro de Coimbra, a dois passos do Largo da Portagem.</p>
+    </div>
+    <div class="zona" data-esc>
+      <span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Rua Ferreira Borges</span>
+      <span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Estacionamento no Largo da Portagem</span>
+      <span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>A 5 minutos da estação</span>
+    </div>
+  </div>
+</section>
+
+<section id="orcamento">
+  <div class="wrap pedido">
+    <div class="rv">
+      <h2 class="t">Reserva uma mesa</h2>
+      <p class="l">Diz-me o dia, a hora e quantas pessoas são. Confirmo por mensagem.</p>
+    </div>
+    <form id="form" class="rv" style="--d:140">
+      <label>O teu nome<input name="nome" required autocomplete="name"></label>
+      <label>Quando e quantas pessoas?<textarea name="pedido" required placeholder="Ex.: sábado às 10h30, somos 4 pessoas"></textarea></label>
+      <button class="btn cheio" type="submit">Reservar pelo WhatsApp</button>
+      <p class="nota">Abre o WhatsApp com a mensagem já escrita. Não guardamos nada neste site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod-marca" aria-hidden="true">Casa do Forno</div>
+    <strong>Casa do Forno</strong> · Pastelaria e café em Coimbra · 915 000 444<br>
+    Site de demonstração. Fotos: Unsplash.
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn vazio" href="tel:+351915000444">Ligar</a>
+  <a class="btn cheio" href="https://wa.me/351915000444?text=Ol%C3%A1%2C%20Casa%20do%20Forno.%20Queria%20reservar%20uma%20mesa.">WhatsApp</a>
+</div>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(e.target);
+  var t='Olá, sou '+f.get('nome')+'. '+f.get('pedido');
+  window.location.href='https://wa.me/351915000444?text='+encodeURIComponent(t);
+});
+(function(){
+  var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cab=document.getElementById('cab');
+  var fundo=document.getElementById('fundo'),fundo2=document.getElementById('fundo2');
+  var decl=document.getElementById('declara');
+  var palavras=[];
+  if(decl&&!calmo){
+    document.body.className='js';
+    decl.innerHTML=decl.textContent.trim().split(/\s+/).map(function(p){return '<span class="w">'+p+'</span>'}).join(' ');
+    palavras=[].slice.call(decl.querySelectorAll('.w'));
+  }
+  function aoRolar(){
+    var y=window.pageYOffset||document.documentElement.scrollTop,h=window.innerHeight;
+    cab.classList.toggle('sol',y>h*.55);
+    if(!calmo){
+      if(fundo&&y<h*1.4)fundo.style.transform='translate3d(0,'+(y*.22)+'px,0)';
+      if(fundo2){var r=fundo2.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<h)fundo2.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-.14)+'px,0)';}
+      if(palavras.length){
+        var r2=decl.getBoundingClientRect();
+        var p=(h*.82-r2.top)/(r2.height+h*.3);p=Math.max(0,Math.min(1,p));
+        var n=Math.round(p*palavras.length);
+        palavras.forEach(function(w,i){w.classList.toggle('on',i<n)});
+      }
+    }
+  }
+  window.addEventListener('scroll',aoRolar,{passive:true});
+  window.addEventListener('resize',aoRolar);
+  aoRolar();
+
+  var faixa=document.getElementById('faixa');
+  var passo=function(d){faixa.scrollBy({left:d*(faixa.firstElementChild.offsetWidth+22),behavior:'smooth'})};
+  document.getElementById('ant').onclick=function(){passo(-1)};
+  document.getElementById('seg').onclick=function(){passo(1)};
+
+  [].slice.call(document.querySelectorAll('[data-esc] > *')).forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',(i%4)*120);});
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if(calmo||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('vis')});return;}
+  var o=new IntersectionObserver(function(it){it.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');o.unobserve(x.target);
+    (function(el){setTimeout(function(){el.classList.remove('rv','vis');el.style.removeProperty('--d');},1400);})(x.target);}});},{threshold:.12});
+  rv.forEach(function(e){o.observe(e)});
+})();
+</script>
+</body>
+</html>
