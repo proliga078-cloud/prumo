@@ -238,20 +238,30 @@ details[open] p{animation:pl-abre .45s cubic-bezier(.2,.7,.2,1)}
 .prog{font-weight:600;font-size:.88rem;color:var(--suave);margin-bottom:10px}
 .barra{height:4px;background:var(--linha);border-radius:9px;overflow:hidden;margin-bottom:22px}
 .barra i{display:block;height:100%;width:33.33%;background:linear-gradient(90deg,var(--az),var(--az2));border-radius:9px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.form h3{font-size:1.55rem;margin-bottom:18px}
+.form h3{font-size:1.55rem;margin-bottom:18px;outline:none}
 .opcoes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.opcao{border:1px solid #ffffff26;border-radius:12px;padding:14px 16px;font:inherit;font-weight:500;background:var(--card);cursor:pointer;text-align:left;min-height:54px;color:var(--tinta);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.opcao{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0;border:1px solid #ffffff26;border-radius:12px;padding:14px 16px;font-weight:500;font-size:1rem;background:var(--card);cursor:pointer;min-height:56px;color:var(--tinta);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
 .opcao:hover{border-color:var(--az);transform:translateY(-2px)}
-.opcao.on{background:rgba(47,91,255,.08);border-color:var(--az);box-shadow:inset 0 0 0 1px var(--az);font-weight:600}
+.opcao.on{background:rgba(47,91,255,.14);border-color:var(--az);box-shadow:inset 0 0 0 1px var(--az);font-weight:600}
+.opcao:focus-within{outline:2px solid var(--az2);outline-offset:2px}
+.opcao small{color:var(--suave);font-weight:500;font-size:.85rem}
+.opcao input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:pointer}
 label{display:grid;gap:6px;font-weight:600;font-size:.93rem;margin-bottom:14px}
 input,textarea{font:inherit;padding:13px 15px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff0d;color:var(--tinta);width:100%;transition:border-color .2s,box-shadow .2s}
 input:focus,textarea:focus{outline:none;border-color:var(--az);box-shadow:0 0 0 4px rgba(47,91,255,.16)}
-textarea{min-height:100px;resize:vertical}
+input[aria-invalid=true]{border-color:#ff8f86}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:500;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;padding:0;accent-color:var(--az)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.previa{margin-top:6px;background:#0b1f1a;border:1px solid #14b87a55;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:.95rem;line-height:1.55;color:#d8f3e8}
+.previa small{display:block;color:#7fd1ae;font-weight:600;font-size:.82rem;margin-bottom:6px}
 .acoes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .passo-f{display:none}
 .passo-f.on{display:block;animation:pl-entra .45s cubic-bezier(.2,.7,.2,1)}
-.erro{color:#b3261e;font-weight:600;font-size:.9rem;margin-top:10px;min-height:1.2em}
+.erro{color:#ff8f86;font-weight:600;font-size:.9rem;margin-top:10px;min-height:1.2em}
 .form .nota{color:var(--suave)}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--az2);text-decoration:underline;cursor:pointer}
 .rod{background:var(--papel);color:var(--suave);padding:32px 0 56px;font-size:.95rem;border-top:0}
 .rod strong{color:var(--tinta);font-family:var(--titulo);font-size:1.1rem}
 
@@ -519,7 +529,7 @@ textarea{min-height:100px;resize:vertical}
           <li>Botão de WhatsApp</li>
           <li>Pedido de orçamento</li>
         </ul>
-        <a class="btn sec" href="#proposta">Quero este</a>
+        <a class="btn sec" href="#proposta" data-pacote="Só o site">Quero este</a>
       </div>
       <div class="preco dest">
         <span class="sel">O mais escolhido</span>
@@ -531,7 +541,7 @@ textarea{min-height:100px;resize:vertical}
           <li>Uma página por serviço</li>
           <li>Ficha no Google criada e arranjada</li>
         </ul>
-        <a class="btn" href="#proposta">Quero este <span class="seta">→</span></a>
+        <a class="btn" href="#proposta" data-pacote="Site + ficha no Google">Quero este <span class="seta">→</span></a>
       </div>
       <div class="preco">
         <span class="tag">Para ficares descansado</span>
@@ -543,7 +553,7 @@ textarea{min-height:100px;resize:vertical}
           <li>Renovação do domínio</li>
           <li>Suporte por WhatsApp</li>
         </ul>
-        <a class="btn sec" href="#proposta">Quero este</a>
+        <a class="btn sec" href="#proposta" data-manut>Quero este</a>
       </div>
     </div>
   </div>
@@ -617,42 +627,48 @@ textarea{min-height:100px;resize:vertical}
     </div>
 
     <form class="form rv" id="form" novalidate>
-      <div class="prog" id="prog">Passo 1 de 3</div>
+      <div class="prog" id="prog" aria-live="polite">Passo 1 de 3</div>
       <div class="barra"><i id="barra"></i></div>
 
       <div class="passo-f on" data-p="1">
-        <h3>Que tipo de negócio tens?</h3>
-        <div class="opcoes" role="group" aria-label="Tipo de negócio">
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Restaurante ou café">Restaurante ou café</button>
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Loja">Loja</button>
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Beleza ou bem-estar">Beleza ou bem-estar</button>
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Clínica ou saúde">Clínica ou saúde</button>
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Obras e reparações">Obras e reparações</button>
-          <button type="button" class="opcao" data-campo="negocio" data-valor="Outro">Outro</button>
+        <h3 tabindex="-1">Que negócio tens?</h3>
+        <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio">
+          <label class="opcao"><input type="radio" name="negocio" value="Restaurante ou café"><span>Restaurante ou café</span></label>
+          <label class="opcao"><input type="radio" name="negocio" value="Loja"><span>Loja</span></label>
+          <label class="opcao"><input type="radio" name="negocio" value="Beleza ou bem-estar"><span>Beleza ou bem-estar</span></label>
+          <label class="opcao"><input type="radio" name="negocio" value="Clínica ou saúde"><span>Clínica ou saúde</span></label>
+          <label class="opcao"><input type="radio" name="negocio" value="Obras e reparações"><span>Obras e reparações</span></label>
+          <label class="opcao"><input type="radio" name="negocio" value="Outro"><span>Outro</span></label>
         </div>
-        <p class="erro" id="e1"></p>
+        <p class="erro" id="e1" role="alert"></p>
         <div class="acoes"><button type="button" class="btn" data-seguinte>Continuar <span class="seta">→</span></button></div>
       </div>
 
       <div class="passo-f" data-p="2">
-        <h3>Já tens site?</h3>
-        <div class="opcoes" role="group" aria-label="Já tens site">
-          <button type="button" class="opcao" data-campo="site" data-valor="Não tenho">Não tenho</button>
-          <button type="button" class="opcao" data-campo="site" data-valor="Tenho, mas está desatualizado">Tenho, mas está desatualizado</button>
-          <button type="button" class="opcao" data-campo="site" data-valor="Tenho e funciona (só quero a ficha)">Tenho e funciona</button>
+        <h3 tabindex="-1">O que precisas?</h3>
+        <div class="opcoes" role="radiogroup" aria-label="O que precisas">
+          <label class="opcao"><input type="radio" name="pacote" value="Site + ficha no Google"><span>Site + ficha no Google</span><small>299 €, o mais escolhido</small></label>
+          <label class="opcao"><input type="radio" name="pacote" value="Só o site"><span>Só o site</span><small>179 €</small></label>
+          <label class="opcao"><input type="radio" name="pacote" value="Só a ficha no Google"><span>Só a ficha no Google</span><small>Já tenho site</small></label>
+          <label class="opcao"><input type="radio" name="pacote" value="Ainda não sei, preciso de aconselhamento"><span>Ainda não sei</span><small>Dizes-me o que faz sentido</small></label>
         </div>
-        <p class="erro" id="e2"></p>
+        <label class="chk"><input type="checkbox" name="manut"> Quero também a manutenção (19 € por mês, cancelo quando quiser)</label>
+        <p class="erro" id="e2" role="alert"></p>
         <div class="acoes"><button type="button" class="btn sec" data-anterior>Voltar</button><button type="button" class="btn" data-seguinte>Continuar <span class="seta">→</span></button></div>
       </div>
 
       <div class="passo-f" data-p="3">
-        <h3>Como falamos contigo?</h3>
-        <label>O teu nome<input name="nome" autocomplete="name"></label>
-        <label>Nome e cidade do negócio<input name="negocio_nome" autocomplete="organization"></label>
+        <h3 tabindex="-1">Como falamos contigo?</h3>
+        <div class="dupla">
+          <label>O teu nome<input name="nome" autocomplete="name" required></label>
+          <label>Telemóvel (opcional)<input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label>Nome e cidade do negócio<input name="negocio_nome" autocomplete="organization" placeholder="Ex.: Pastelaria Central, Braga" required></label>
         <label>Queres dizer-me mais alguma coisa? (opcional)<textarea name="obs"></textarea></label>
-        <p class="erro" id="e3"></p>
+        <p class="erro" id="e3" role="alert"></p>
+        <div class="previa" aria-live="polite"><small>A mensagem que vai no WhatsApp</small><span id="previa"></span></div>
         <div class="acoes"><button type="button" class="btn sec" data-anterior>Voltar</button><button type="submit" class="btn">Enviar pelo WhatsApp <span class="seta">→</span></button></div>
-        <p class="nota">Abre o WhatsApp com a mensagem já escrita. Não guardamos nada neste site.</p>
+        <p class="nota" id="nota">Abre o WhatsApp com a mensagem já escrita. Não guardamos nada neste site. <button type="button" class="lnk" data-copiar>Copiar a mensagem</button></p>
       </div>
     </form>
   </div>
@@ -814,44 +830,104 @@ var WHATSAPP = '351964214857';
   var passos = [].slice.call(form.querySelectorAll('.passo-f'));
   var barraForm = document.getElementById('barra');
   var prog = document.getElementById('prog');
-  var dados = {};
+  var previa = document.getElementById('previa');
+  var nota = document.getElementById('nota');
   var atual = 0;
 
+  function val(n) {
+    var c = form.querySelector('input[name="' + n + '"]:checked');
+    return c ? c.value : '';
+  }
+  function mensagem() {
+    var nome = form.nome.value.trim(), nn = form.negocio_nome.value.trim();
+    var tel = form.tel.value.trim(), obs = form.obs.value.trim();
+    var t = 'Olá, chamo-me ' + (nome || '…') + '. Tenho um negócio (' + (val('negocio') || '…') + '): ' + (nn || '…') + '.';
+    t += ' Interessa-me: ' + (val('pacote') || '…') + (form.manut.checked ? ', com manutenção mensal' : '') + '.';
+    if (tel) t += ' Telemóvel: ' + tel + '.';
+    if (obs) t += ' ' + obs;
+    return t + ' Podes enviar-me uma proposta?';
+  }
+  function atualiza() { previa.textContent = mensagem(); }
+  function marca(nome) {
+    [].forEach.call(form.querySelectorAll('input[name="' + nome + '"]'), function (r) { r.parentNode.classList.toggle('on', r.checked); });
+  }
   function mostrar(i) {
     atual = i;
     passos.forEach(function (p, n) { p.classList.toggle('on', n === i); });
     barraForm.style.width = ((i + 1) / passos.length * 100) + '%';
     prog.textContent = 'Passo ' + (i + 1) + ' de ' + passos.length;
+    var h = passos[i].querySelector('h3');
+    if (h) h.focus({ preventScroll: true });
     form.scrollIntoView({ block: 'nearest' });
+    atualiza();
+  }
+  function erro(id, texto, campo) {
+    document.getElementById(id).textContent = texto;
+    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   }
 
-  form.addEventListener('click', function (e) {
-    var op = e.target.closest('.opcao');
-    if (op) {
-      var campo = op.getAttribute('data-campo');
-      dados[campo] = op.getAttribute('data-valor');
-      [].forEach.call(op.parentNode.querySelectorAll('.opcao'), function (o) { o.classList.toggle('on', o === op); });
-      document.getElementById(campo === 'negocio' ? 'e1' : 'e2').textContent = '';
-      return;
+  form.addEventListener('change', function (e) {
+    var r = e.target;
+    if (r.type === 'radio') {
+      marca(r.name);
+      var i = r.name === 'negocio' ? 0 : 1;
+      document.getElementById(i ? 'e2' : 'e1').textContent = '';
+      if (i === atual && i === 0) setTimeout(function () { if (atual === 0) mostrar(1); }, 320);
     }
+    atualiza();
+  });
+  form.addEventListener('input', function (e) {
+    e.target.removeAttribute('aria-invalid');
+    document.getElementById('e3').textContent = '';
+    atualiza();
+  });
+  form.addEventListener('click', function (e) {
     if (e.target.closest('[data-seguinte]')) {
-      if (atual === 0 && !dados.negocio) { document.getElementById('e1').textContent = 'Escolhe uma opção para continuar.'; return; }
-      if (atual === 1 && !dados.site) { document.getElementById('e2').textContent = 'Escolhe uma opção para continuar.'; return; }
+      if (atual === 0 && !val('negocio')) return erro('e1', 'Escolhe o tipo de negócio para continuar.');
+      if (atual === 1 && !val('pacote')) return erro('e2', 'Escolhe uma opção. Se não sabes, escolhe "Ainda não sei".');
       mostrar(atual + 1);
     }
     if (e.target.closest('[data-anterior]')) mostrar(atual - 1);
+    if (e.target.closest('[data-copiar]')) {
+      var txt = mensagem();
+      var feito = function () { nota.textContent = 'Mensagem copiada. Cola-a no WhatsApp.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(feito, function () {});
+      else {
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); feito(); } catch (x) {}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  /* os botões "Quero este" já escolhem o pacote */
+  [].forEach.call(document.querySelectorAll('[data-pacote],[data-manut]'), function (a) {
+    a.addEventListener('click', function () {
+      var p = a.getAttribute('data-pacote');
+      if (p) {
+        var r = form.querySelector('input[name="pacote"][value="' + p + '"]');
+        if (r) { r.checked = true; marca('pacote'); }
+      }
+      if (a.hasAttribute('data-manut')) form.manut.checked = true;
+      atualiza();
+    });
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nome = form.nome.value.trim();
-    var nn = form.negocio_nome.value.trim();
-    if (!nome || !nn) { document.getElementById('e3').textContent = 'Preenche o teu nome e o nome do negócio.'; return; }
-    if (/X/.test(WHATSAPP)) { document.getElementById('e3').textContent = 'Falta configurar o número de WhatsApp desta página.'; return; }
-    var t = 'Olá, sou ' + nome + '. Tenho um negócio (' + dados.negocio + '): ' + nn + '. Site: ' + dados.site + '.' +
-      (form.obs.value.trim() ? ' ' + form.obs.value.trim() : '') + ' Queria uma proposta.';
-    window.location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
+    var nome = form.nome.value.trim(), nn = form.negocio_nome.value.trim(), tel = form.tel.value.replace(/\D/g, '');
+    if (!nome) return erro('e3', 'Diz-me o teu nome.', form.nome);
+    if (!nn) return erro('e3', 'Diz-me o nome e a cidade do negócio.', form.negocio_nome);
+    if (tel && tel.length < 9) return erro('e3', 'Esse telemóvel parece incompleto. Podes deixá-lo em branco.', form.tel);
+    if (/X/.test(WHATSAPP)) return erro('e3', 'Falta configurar o número de WhatsApp desta página.');
+    var n = WHATSAPP;
+    nota.innerHTML = '';
+    nota.textContent = 'Se o WhatsApp não abriu, copia a mensagem e envia-a para +' + n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6, 9) + ' ' + n.slice(9) + '. ';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.setAttribute('data-copiar', ''); b.textContent = 'Copiar a mensagem';
+    nota.appendChild(b);
+    window.location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem());
   });
+  atualiza();
 })();
 </script>
 </body>
