@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
@@ -62,7 +62,6 @@ h3{font-weight:700;font-size:1.3rem;margin-bottom:8px;letter-spacing:-.02em}
 .aur{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
 .aur.a{width:520px;height:520px;background:#2f5bff;opacity:.5;top:-180px;right:-120px;animation:pl-deriva 16s ease-in-out infinite alternate}
 .aur.b{width:420px;height:420px;background:#0fb8a0;opacity:.28;bottom:-200px;left:-120px;animation:pl-deriva 20s ease-in-out infinite alternate-reverse}
-.grelha{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 75%);animation:pl-grelha 30s linear infinite}
 .hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .sub{font-size:1.2rem;max-width:34ch;margin-bottom:30px;color:rgba(255,255,255,.74)}
 .nota{font-size:.92rem;margin-top:16px;color:rgba(255,255,255,.58)}
@@ -75,7 +74,6 @@ h3{font-weight:700;font-size:1.3rem;margin-bottom:8px;letter-spacing:-.02em}
 /* capa nova */
 .heroi{--mx:72%;--my:28%}
 .heroi::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(70,110,255,.17),transparent 62%);pointer-events:none}
-.heroi::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero{grid-template-columns:1.05fr 1fr;gap:36px;z-index:1}
 .heroi h1{font-size:clamp(2.6rem,5.1vw,4.25rem);line-height:1;letter-spacing:-.045em;margin-bottom:24px}
 .l{display:block;overflow:hidden;padding:.04em 0 .12em;margin-bottom:-.06em}
@@ -336,7 +334,6 @@ textarea{min-height:100px;resize:vertical}
 @keyframes pl-flutua{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 @keyframes pl-flutua2{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(10px) rotate(-3deg)}}
 @keyframes pl-deriva{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.15)}}
-@keyframes pl-grelha{from{background-position:0 0,0 0}to{background-position:56px 56px,56px 56px}}
 @keyframes pl-corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes pl-pulso{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
 @keyframes pl-ponto{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
@@ -851,3 +848,5 @@ var WHATSAPP = '351964214857';
 </script>
 </body>
 </html>
+
+
